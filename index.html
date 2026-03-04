@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacque Jeme — Interactive Design Visualization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="starfield"></canvas>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-content">
+    <h1 class="brand-title" data-text="JACQUE JEME">JACQUE JEME</h1>
+    <p class="tagline">Interactive Design Visualization</p>
+    <button id="cta-btn" class="btn-primary">Explore Visualizer</button>
+  </div>
+</section>
+
+<!-- Visualizer -->
+<section id="visualizer">
+  <h2 class="section-title">Body Visualizer</h2>
+  <div class="visualizer-layout">
+    <!-- Controls Panel -->
+    <div class="glass-panel controls-panel">
+      <div class="toggle-group">
+        <label class="toggle-label">Gender</label>
+        <div class="btn-group" id="gender-toggle">
+          <button class="toggle-btn active" data-value="female">Female</button>
+          <button class="toggle-btn" data-value="male">Male</button>
+        </div>
+      </div>
+      <div class="toggle-group">
+        <label class="toggle-label">Units</label>
+        <div class="btn-group" id="unit-toggle">
+          <button class="toggle-btn active" data-value="cm">CM</button>
+          <button class="toggle-btn" data-value="in">IN</button>
+        </div>
+      </div>
+      <div class="measurements" id="measurements">
+        <div class="measure-field"><label>Height</label><input type="number" id="m-height" step="0.1"></div>
+        <div class="measure-field"><label>Shoulders</label><input type="number" id="m-shoulders" step="0.1"></div>
+        <div class="measure-field"><label>Chest</label><input type="number" id="m-chest" step="0.1"></div>
+        <div class="measure-field"><label>Waist</label><input type="number" id="m-waist" step="0.1"></div>
+        <div class="measure-field"><label>Hips</label><input type="number" id="m-hips" step="0.1"></div>
+        <div class="measure-field"><label>Inseam</label><input type="number" id="m-inseam" step="0.1"></div>
+        <div class="measure-field"><label>Arm Length</label><input type="number" id="m-arm" step="0.1"></div>
+      </div>
+    </div>
+
+    <!-- Body Canvas -->
+    <div class="glass-panel canvas-panel">
+      <canvas id="body-canvas" width="500" height="700"></canvas>
+    </div>
+
+    <!-- Color & Texture Panel -->
+    <div class="glass-panel color-panel">
+      <div class="zone-selector" id="zone-selector">
+        <label class="toggle-label">Apply To</label>
+        <div class="btn-group">
+          <button class="toggle-btn active" data-value="top">Top</button>
+          <button class="toggle-btn" data-value="bottom">Bottom</button>
+          <button class="toggle-btn" data-value="skin">Skin</button>
+        </div>
+      </div>
+      <div class="color-picker-wrap">
+        <canvas id="gradient-canvas" width="500" height="300"></canvas>
+        <canvas id="hue-bar" width="500" height="40"></canvas>
+        <div class="color-preview-row">
+          <div id="color-swatch" class="color-swatch"></div>
+          <input type="text" id="hex-input" class="hex-input" maxlength="7" placeholder="#FF0000">
+        </div>
+      </div>
+      <div class="texture-swatches" id="texture-swatches">
+        <label class="toggle-label">Texture</label>
+        <div class="swatch-grid">
+          <button class="swatch-btn" data-tex="none">None</button>
+          <button class="swatch-btn" data-tex="linen">Linen</button>
+          <button class="swatch-btn" data-tex="denim">Denim</button>
+          <button class="swatch-btn" data-tex="silk">Silk</button>
+          <button class="swatch-btn" data-tex="plaid">Plaid</button>
+          <button class="swatch-btn" data-tex="stripes">Stripes</button>
+          <button class="swatch-btn" data-tex="dots">Dots</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Showcase Gallery -->
+<section id="gallery">
+  <h2 class="section-title">Showcase Gallery</h2>
+  <div class="gallery-grid" id="gallery-grid">
+    <div class="glass-panel garment-card" data-garment="tee"><canvas width="120" height="150"></canvas><span>T-Shirt</span></div>
+    <div class="glass-panel garment-card" data-garment="blazer"><canvas width="120" height="150"></canvas><span>Blazer</span></div>
+    <div class="glass-panel garment-card" data-garment="tank"><canvas width="120" height="150"></canvas><span>Tank Top</span></div>
+    <div class="glass-panel garment-card" data-garment="hoodie"><canvas width="120" height="150"></canvas><span>Hoodie</span></div>
+    <div class="glass-panel garment-card" data-garment="jeans"><canvas width="120" height="150"></canvas><span>Jeans</span></div>
+    <div class="glass-panel garment-card" data-garment="chinos"><canvas width="120" height="150"></canvas><span>Chinos</span></div>
+    <div class="glass-panel garment-card" data-garment="shorts"><canvas width="120" height="150"></canvas><span>Shorts</span></div>
+    <div class="glass-panel garment-card" data-garment="skirt"><canvas width="120" height="150"></canvas><span>Skirt</span></div>
+  </div>
+</section>
+
+<!-- File Upload -->
+<section id="upload">
+  <h2 class="section-title">Upload References</h2>
+  <div class="glass-panel upload-panel">
+    <div id="drop-zone" class="drop-zone">
+      <p>Drag & drop files here or click to browse</p>
+    </div>
+    <input type="file" id="file-input" multiple accept="image/*,.pdf" style="display:none">
+    <div id="upload-previews" class="upload-previews"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Jacque Jeme. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
