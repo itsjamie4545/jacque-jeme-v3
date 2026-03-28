@@ -9,6 +9,8 @@
   --text: #2C2C2C;
   --text-dim: #5A5A5A;
   --shadow: rgba(44, 44, 44, 0.05);
+  --red: #C41E3A;
+  --red-soft: rgba(196, 30, 58, 0.12);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,6 +51,18 @@ section {
   color: var(--text);
   text-shadow: 0 1px 4px rgba(44, 44, 44, 0.08);
   font-weight: 600;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--red);
+  margin: 12px auto 0;
+  border-radius: 2px;
 }
 
 /* === Glass Panel === */
@@ -82,7 +96,7 @@ section {
   font-size: clamp(3rem, 8vw, 7rem);
   font-weight: 900;
   letter-spacing: 0.08em;
-  background: linear-gradient(135deg, var(--text), var(--primary), var(--text));
+  background: linear-gradient(135deg, var(--text), var(--red), var(--primary), var(--text));
   background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -112,7 +126,7 @@ section {
 }
 
 .tagline {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   color: var(--text-dim);
   margin: 16px 0 40px;
   font-weight: 300;
@@ -126,7 +140,7 @@ section {
   border: 1px solid var(--primary);
   background: var(--primary);
   color: var(--text);
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -155,7 +169,7 @@ section {
 
 .toggle-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 1.05rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--text-dim);
@@ -172,16 +186,16 @@ section {
   border: 1px solid var(--glass-border);
   background: transparent;
   color: var(--text-dim);
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 500;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.25s;
 }
 .toggle-btn.active {
-  background: var(--primary);
-  color: var(--text);
-  border-color: var(--primary);
+  background: var(--red);
+  color: #FFFFFF;
+  border-color: var(--red);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -194,7 +208,7 @@ section {
   gap: 8px;
 }
 .measure-field label {
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   color: var(--text-dim);
   white-space: nowrap;
   min-width: 90px;
@@ -207,7 +221,7 @@ section {
   border-radius: 8px;
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   text-align: right;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -249,7 +263,7 @@ section {
   border-radius: 8px;
   color: var(--text);
   font-family: 'Inter', monospace;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   outline: none;
 }
 .hex-input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(242, 241, 239, 0.3); }
@@ -261,7 +275,7 @@ section {
   border: 1px solid var(--glass-border);
   background: transparent;
   color: var(--text-dim);
-  font-size: 0.75rem;
+  font-size: 1.05rem;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
@@ -292,9 +306,10 @@ section {
 .garment-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  border-color: var(--red);
 }
 .garment-card canvas { border-radius: 8px; }
-.garment-card span { font-size: 0.9rem; color: var(--text-dim); font-weight: 500; }
+.garment-card span { font-size: 1.1rem; color: var(--text-dim); font-weight: 500; }
 
 /* === Upload === */
 .upload-panel { max-width: 700px; margin: 0 auto; }
@@ -337,7 +352,7 @@ section {
   text-align: center;
   padding: 32px;
   color: var(--text-dim);
-  font-size: 0.85rem;
+  font-size: 1.05rem;
 }
 
 /* === Responsive === */
