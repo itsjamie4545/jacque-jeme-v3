@@ -1,14 +1,14 @@
 /* === Variables & Reset === */
 :root {
-  --primary: #E5E4E2;
-  --accent: #FFFDD0;
-  --bg: #FAFAF9;
-  --surface: rgba(229, 228, 226, 0.12);
-  --glass-border: rgba(229, 228, 226, 0.20);
-  --glass-bg: rgba(255, 255, 255, 0.70);
+  --primary: #F2F1EF;
+  --accent: #F8F7F5;
+  --bg: #FAFAF8;
+  --surface: rgba(242, 241, 239, 0.12);
+  --glass-border: rgba(242, 241, 239, 0.20);
+  --glass-bg: rgba(255, 255, 255, 0.75);
   --text: #2C2C2C;
   --text-dim: #5A5A5A;
-  --shadow: rgba(44, 44, 44, 0.08);
+  --shadow: rgba(44, 44, 44, 0.05);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -214,7 +214,7 @@ section {
 }
 .measure-field input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 8px rgba(229, 228, 226, 0.3);
+  box-shadow: 0 0 8px rgba(242, 241, 239, 0.3);
 }
 
 /* Body Canvas */
@@ -252,7 +252,7 @@ section {
   font-size: 0.95rem;
   outline: none;
 }
-.hex-input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(229, 228, 226, 0.3); }
+.hex-input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(242, 241, 239, 0.3); }
 
 .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
 .swatch-btn {
@@ -309,7 +309,7 @@ section {
 }
 .drop-zone.dragover {
   border-color: var(--primary);
-  background: rgba(229, 228, 226, 0.1);
+  background: rgba(242, 241, 239, 0.1);
 }
 .upload-previews {
   display: flex;
