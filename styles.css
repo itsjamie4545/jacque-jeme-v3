@@ -1,11 +1,11 @@
 /* === Variables & Reset === */
 :root {
   --primary: #F2F1EF;
-  --accent: #F8F7F5;
-  --bg: #FAFAF8;
-  --surface: rgba(242, 241, 239, 0.12);
-  --glass-border: rgba(242, 241, 239, 0.20);
-  --glass-bg: rgba(255, 255, 255, 0.75);
+  --accent: #FFFEF5;
+  --bg: #FEFEFE;
+  --surface: rgba(242, 241, 239, 0.10);
+  --glass-border: rgba(215, 215, 213, 0.30);
+  --glass-bg: rgba(255, 255, 255, 0.90);
   --text: #2C2C2C;
   --text-dim: #5A5A5A;
   --shadow: rgba(44, 44, 44, 0.05);

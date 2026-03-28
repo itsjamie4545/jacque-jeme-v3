@@ -13,8 +13,8 @@
     hue: 0,
     saturation: 1,
     brightness: 1,
-    topColor: '#E5E4E2',
-    bottomColor: '#FFFDD0',
+    topColor: '#F2F1EF',
+    bottomColor: '#FFFEF5',
     skinColor: '#000000', // Not used for silhouette but kept for compatibility
     topTex: 'none',
     bottomTex: 'none',
