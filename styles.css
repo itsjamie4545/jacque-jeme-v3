@@ -1,14 +1,14 @@
 /* === Variables & Reset === */
 :root {
-  --primary: #00474F;
-  --accent: #C2F0F7;
-  --bg: #0a0f12;
-  --surface: rgba(0, 71, 79, 0.15);
-  --glass-border: rgba(194, 240, 247, 0.12);
-  --glass-bg: rgba(10, 15, 18, 0.65);
-  --text: #e8f4f6;
-  --text-dim: #8ab4ba;
-  --glow: rgba(194, 240, 247, 0.4);
+  --primary: #E5E4E2;
+  --accent: #FFFDD0;
+  --bg: #FAFAF9;
+  --surface: rgba(229, 228, 226, 0.12);
+  --glass-border: rgba(229, 228, 226, 0.20);
+  --glass-bg: rgba(255, 255, 255, 0.70);
+  --text: #2C2C2C;
+  --text-dim: #5A5A5A;
+  --shadow: rgba(44, 44, 44, 0.08);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,8 +46,9 @@ section {
   font-size: 2.4rem;
   text-align: center;
   margin-bottom: 48px;
-  color: var(--accent);
-  text-shadow: 0 0 30px rgba(194, 240, 247, 0.3);
+  color: var(--text);
+  text-shadow: 0 1px 4px rgba(44, 44, 44, 0.08);
+  font-weight: 600;
 }
 
 /* === Glass Panel === */
@@ -58,11 +59,13 @@ section {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 24px;
-  transition: box-shadow 0.3s, border-color 0.3s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s, border-color 0.3s, transform 0.2s;
 }
 .glass-panel:hover {
-  border-color: rgba(194, 240, 247, 0.25);
-  box-shadow: 0 0 30px rgba(0, 71, 79, 0.3);
+  border-color: rgba(229, 228, 226, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
 }
 
 /* === Hero === */
@@ -79,14 +82,14 @@ section {
   font-size: clamp(3rem, 8vw, 7rem);
   font-weight: 900;
   letter-spacing: 0.08em;
-  background: linear-gradient(135deg, var(--accent), #fff, var(--accent));
+  background: linear-gradient(135deg, var(--text), var(--primary), var(--text));
   background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer 4s ease-in-out infinite;
+  animation: shimmer 6s ease-in-out infinite;
   position: relative;
-  text-shadow: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 .brand-title::after {
   content: attr(data-text);
@@ -97,12 +100,10 @@ section {
   font-weight: inherit;
   letter-spacing: inherit;
   font-family: inherit;
-  -webkit-text-fill-color: transparent;
-  filter: blur(40px);
-  opacity: 0.5;
-  background: linear-gradient(135deg, var(--accent), var(--primary));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--primary);
+  -webkit-text-fill-color: var(--primary);
+  filter: blur(1px);
+  opacity: 0.3;
 }
 
 @keyframes shimmer {
@@ -122,9 +123,9 @@ section {
 .btn-primary {
   font-family: 'Inter', sans-serif;
   padding: 14px 40px;
-  border: 1px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--text);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -132,11 +133,13 @@ section {
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 .btn-primary:hover {
   background: var(--accent);
-  color: var(--primary);
-  box-shadow: 0 0 30px var(--glow);
+  color: var(--text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
 }
 
 /* === Visualizer Layout === */
@@ -177,9 +180,9 @@ section {
 }
 .toggle-btn.active {
   background: var(--primary);
-  color: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 12px rgba(0, 71, 79, 0.5);
+  color: var(--text);
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .measurements { display: flex; flex-direction: column; gap: 10px; }
@@ -199,7 +202,7 @@ section {
 .measure-field input {
   width: 90px;
   padding: 6px 10px;
-  background: rgba(0,0,0,0.3);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--glass-border);
   border-radius: 8px;
   color: var(--text);
@@ -207,11 +210,11 @@ section {
   font-size: 0.9rem;
   text-align: right;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .measure-field input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 8px rgba(194, 240, 247, 0.2);
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(229, 228, 226, 0.3);
 }
 
 /* Body Canvas */
@@ -241,7 +244,7 @@ section {
 .hex-input {
   flex: 1;
   padding: 8px 12px;
-  background: rgba(0,0,0,0.3);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--glass-border);
   border-radius: 8px;
   color: var(--text);
@@ -249,7 +252,7 @@ section {
   font-size: 0.95rem;
   outline: none;
 }
-.hex-input:focus { border-color: var(--accent); }
+.hex-input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(229, 228, 226, 0.3); }
 
 .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
 .swatch-btn {
@@ -265,8 +268,9 @@ section {
 }
 .swatch-btn.active, .swatch-btn:hover {
   background: var(--primary);
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--text);
+  border-color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 /* === Gallery === */
@@ -287,7 +291,7 @@ section {
 }
 .garment-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0, 71, 79, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
 }
 .garment-card canvas { border-radius: 8px; }
 .garment-card span { font-size: 0.9rem; color: var(--text-dim); font-weight: 500; }
@@ -304,8 +308,8 @@ section {
   color: var(--text-dim);
 }
 .drop-zone.dragover {
-  border-color: var(--accent);
-  background: rgba(194, 240, 247, 0.05);
+  border-color: var(--primary);
+  background: rgba(229, 228, 226, 0.1);
 }
 .upload-previews {
   display: flex;
@@ -321,7 +325,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.3);
+  background: rgba(255,255,255,0.6);
 }
 .upload-previews .preview-item img { width: 100%; height: 100%; object-fit: cover; }
 .upload-previews .preview-item .pdf-icon { font-size: 2rem; }

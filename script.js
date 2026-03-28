@@ -13,9 +13,9 @@
     hue: 0,
     saturation: 1,
     brightness: 1,
-    topColor: '#C2F0F7',
-    bottomColor: '#00474F',
-    skinColor: '#D2A17A',
+    topColor: '#E5E4E2',
+    bottomColor: '#FFFDD0',
+    skinColor: '#000000', // Not used for silhouette but kept for compatibility
     topTex: 'none',
     bottomTex: 'none',
     skinTex: 'none',
@@ -101,45 +101,36 @@
   }
 
   function animateStars() {
-    sfCtx.fillStyle = 'rgba(10,15,18,0.25)';
+    sfCtx.fillStyle = 'rgba(255,255,255,0.15)';
     sfCtx.fillRect(0, 0, sfCanvas.width, sfCanvas.height);
     const cx = sfCanvas.width / 2;
     const cy = sfCanvas.height / 2;
-    const scroll = window.scrollY * 0.0003;
+    const scroll = window.scrollY * 0.0002;
 
     for (let s of stars) {
-      s.z -= 4;
+      s.z -= 2;
       if (s.z <= 0) {
         s.x = (Math.random() - 0.5) * sfCanvas.width * 2;
         s.y = (Math.random() - 0.5) * sfCanvas.height * 2;
         s.z = 1500;
       }
-      const sx = (s.x / s.z) * 400 + cx;
-      const sy = (s.y / s.z) * 400 + cy + scroll * sfCanvas.height;
-      const r = Math.max(0, (1 - s.z / 1500) * 2.5);
-      const alpha = 1 - s.z / 1500;
-      const teal = Math.random() > 0.5;
+      const sx = (s.x / s.z) * 300 + cx;
+      const sy = (s.y / s.z) * 300 + cy + scroll * sfCanvas.height;
+      const r = Math.max(0, (1 - s.z / 1500) * 1.5);
+      const alpha = (1 - s.z / 1500) * 0.6;
+      const platinum = Math.random() > 0.4;
       sfCtx.beginPath();
       sfCtx.arc(sx, sy, r, 0, Math.PI * 2);
-      sfCtx.fillStyle = teal
-        ? `rgba(194,240,247,${alpha})`
-        : `rgba(0,71,79,${alpha * 1.5})`;
+      sfCtx.fillStyle = platinum
+        ? `rgba(229,228,226,${alpha})`
+        : `rgba(255,253,208,${alpha * 0.8})`;
       sfCtx.fill();
-
-      // trail
-      const tx = ((s.x / (s.z + 20)) * 400 + cx);
-      const ty = ((s.y / (s.z + 20)) * 400 + cy + scroll * sfCanvas.height);
-      sfCtx.beginPath();
-      sfCtx.moveTo(sx, sy);
-      sfCtx.lineTo(tx, ty);
-      sfCtx.strokeStyle = `rgba(194,240,247,${alpha * 0.3})`;
-      sfCtx.lineWidth = r * 0.5;
-      sfCtx.stroke();
     }
 
-    // subtle nebula glow
-    const grad = sfCtx.createRadialGradient(cx, cy, 0, cx, cy, sfCanvas.width * 0.5);
-    grad.addColorStop(0, 'rgba(0,71,79,0.02)');
+    // subtle elegant glow
+    const grad = sfCtx.createRadialGradient(cx, cy, 0, cx, cy, sfCanvas.width * 0.7);
+    grad.addColorStop(0, 'rgba(229,228,226,0.02)');
+    grad.addColorStop(0.5, 'rgba(255,253,208,0.01)');
     grad.addColorStop(1, 'transparent');
     sfCtx.fillStyle = grad;
     sfCtx.fillRect(0, 0, sfCanvas.width, sfCanvas.height);
@@ -208,12 +199,12 @@
     const ankleY = hipY + inseamH * 0.88;
     const footY = hipY + inseamH;
 
-    // ─── Skin ───
+    // ─── Black silhouette ───
     bctx.save();
 
     // HEAD
     const headW = headH * 0.38;
-    bctx.fillStyle = state.skinColor;
+    bctx.fillStyle = '#2C2C2C';
     bctx.beginPath();
     if (g === 'male') {
       // slightly squarer jaw
@@ -235,7 +226,7 @@
     }
 
     // Hair
-    bctx.fillStyle = g === 'female' ? '#1a0a00' : '#1a1a1a';
+    bctx.fillStyle = '#2C2C2C';
     if (g === 'female') {
       bctx.beginPath();
       bctx.ellipse(midX, headTop + headH * 0.3, headW * 1.12, headH * 0.42, 0, Math.PI, Math.PI * 2);
@@ -259,52 +250,10 @@
       bctx.fill();
     }
 
-    // Face features
-    bctx.fillStyle = state.skinColor;
-    const eyeY = headTop + headH * 0.4;
-    const eyeSpacing = headW * 0.35;
-    // Eyes
-    bctx.fillStyle = '#fff';
-    bctx.beginPath();
-    bctx.ellipse(midX - eyeSpacing, eyeY, headW * 0.15, headW * 0.08, 0, 0, Math.PI * 2);
-    bctx.ellipse(midX + eyeSpacing, eyeY, headW * 0.15, headW * 0.08, 0, 0, Math.PI * 2);
-    bctx.fill();
-    bctx.fillStyle = '#2a1a0a';
-    bctx.beginPath();
-    bctx.arc(midX - eyeSpacing, eyeY, headW * 0.07, 0, Math.PI * 2);
-    bctx.arc(midX + eyeSpacing, eyeY, headW * 0.07, 0, Math.PI * 2);
-    bctx.fill();
-    // Brows
-    bctx.strokeStyle = '#1a0a00';
-    bctx.lineWidth = g === 'male' ? 2.5 : 1.5;
-    bctx.beginPath();
-    bctx.moveTo(midX - eyeSpacing - headW * 0.12, eyeY - headW * 0.14);
-    bctx.quadraticCurveTo(midX - eyeSpacing, eyeY - headW * 0.2, midX - eyeSpacing + headW * 0.14, eyeY - headW * 0.13);
-    bctx.stroke();
-    bctx.beginPath();
-    bctx.moveTo(midX + eyeSpacing + headW * 0.12, eyeY - headW * 0.14);
-    bctx.quadraticCurveTo(midX + eyeSpacing, eyeY - headW * 0.2, midX + eyeSpacing - headW * 0.14, eyeY - headW * 0.13);
-    bctx.stroke();
-    // Nose
-    bctx.strokeStyle = 'rgba(0,0,0,0.25)';
-    bctx.lineWidth = 1.2;
-    bctx.beginPath();
-    bctx.moveTo(midX, eyeY + headW * 0.05);
-    bctx.lineTo(midX - headW * 0.06, eyeY + headW * 0.22);
-    bctx.quadraticCurveTo(midX, eyeY + headW * 0.26, midX + headW * 0.06, eyeY + headW * 0.22);
-    bctx.stroke();
-    // Lips
-    const lipY = eyeY + headW * 0.38;
-    const lipW = headW * (g === 'female' ? 0.3 : 0.25);
-    bctx.fillStyle = g === 'female' ? '#c47070' : '#b08070';
-    bctx.beginPath();
-    bctx.moveTo(midX - lipW, lipY);
-    bctx.quadraticCurveTo(midX, lipY - headW * 0.06, midX + lipW, lipY);
-    bctx.quadraticCurveTo(midX, lipY + headW * 0.08, midX - lipW, lipY);
-    bctx.fill();
+    // Face (solid silhouette, no features needed)
 
     // NECK
-    bctx.fillStyle = state.skinColor;
+    bctx.fillStyle = '#2C2C2C';
     const neckW = headW * (g === 'male' ? 0.5 : 0.38);
     bctx.fillRect(midX - neckW, headBot, neckW * 2, neckH + 4);
 
@@ -335,11 +284,11 @@
       bctx.bezierCurveTo(midX + chestW, chestY, midX + shoulderW, chestY, midX + shoulderW, shoulderY);
     }
     bctx.closePath();
-    bctx.fillStyle = state.skinColor;
+    bctx.fillStyle = '#2C2C2C';
     bctx.fill();
 
-    // ARMS (skin)
-    bctx.fillStyle = state.skinColor;
+    // ARMS
+    bctx.fillStyle = '#2C2C2C';
     const armW = legW * 0.55;
     const elbowY = shoulderY + armLen * 0.48;
     const handY = shoulderY + armLen;
@@ -349,12 +298,12 @@
     drawArm(1, midX, shoulderW, shoulderY, elbowY, handY, armW);
 
     // Hands
-    bctx.fillStyle = state.skinColor;
+    bctx.fillStyle = '#2C2C2C';
     drawHand(midX - shoulderW - armW * 0.3, handY, armW, -1);
     drawHand(midX + shoulderW + armW * 0.3, handY, armW, 1);
 
-    // LEGS (skin)
-    bctx.fillStyle = state.skinColor;
+    // LEGS
+    bctx.fillStyle = '#2C2C2C';
     const legGap = hipW * 0.15;
     // Left leg
     drawLeg(midX - legGap, hipW, hipY, kneeY, ankleY, footY, legW, ankleW, -1);
@@ -362,65 +311,12 @@
     drawLeg(midX + legGap, hipW, hipY, kneeY, ankleY, footY, legW, ankleW, 1);
 
     // Feet
-    bctx.fillStyle = state.skinColor;
+    bctx.fillStyle = '#2C2C2C';
     drawFoot(midX - legGap - ankleW * 0.5, footY, footW, ankleW, -1);
     drawFoot(midX + legGap + ankleW * 0.5, footY, footW, ankleW, 1);
 
-    // ─── Clothes overlay ───
-    // TOP
-    bctx.beginPath();
-    bctx.moveTo(midX - shoulderW, shoulderY);
-    if (g === 'female') {
-      bctx.bezierCurveTo(midX - shoulderW, chestY - 5, midX - bustW, chestY, midX - bustW, chestY);
-      bctx.bezierCurveTo(midX - bustW, chestY + 10, midX - waistW, waistY - 10, midX - waistW, waistY);
-    } else {
-      bctx.bezierCurveTo(midX - shoulderW, chestY, midX - chestW, chestY, midX - chestW, chestY);
-      bctx.bezierCurveTo(midX - chestW, waistY - 5, midX - waistW, waistY, midX - waistW, waistY);
-    }
-    bctx.lineTo(midX + waistW, waistY);
-    if (g === 'female') {
-      bctx.bezierCurveTo(midX + waistW, waistY - 10, midX + bustW, chestY + 10, midX + bustW, chestY);
-      bctx.bezierCurveTo(midX + bustW, chestY, midX + shoulderW, chestY - 5, midX + shoulderW, shoulderY);
-    } else {
-      bctx.bezierCurveTo(midX + waistW, waistY, midX + chestW, waistY - 5, midX + chestW, chestY);
-      bctx.bezierCurveTo(midX + chestW, chestY, midX + shoulderW, chestY, midX + shoulderW, shoulderY);
-    }
-    bctx.closePath();
-    bctx.fillStyle = state.topColor;
-    bctx.globalAlpha = 0.85;
-    bctx.fill();
-    applyTexture(bctx, state.topTex, state.topColor);
-    bctx.globalAlpha = 1;
-
-    // BOTTOM
-    bctx.beginPath();
-    bctx.moveTo(midX - hipW, hipY);
-    if (g === 'female') {
-      bctx.bezierCurveTo(midX - hipW, hipY - 10, midX - waistW, waistY + 10, midX - waistW, waistY);
-    } else {
-      bctx.bezierCurveTo(midX - hipW, hipY - 5, midX - waistW, waistY, midX - waistW, waistY);
-    }
-    bctx.lineTo(midX + waistW, waistY);
-    if (g === 'female') {
-      bctx.bezierCurveTo(midX + waistW, waistY + 10, midX + hipW, hipY - 10, midX + hipW, hipY);
-    } else {
-      bctx.bezierCurveTo(midX + waistW, waistY, midX + hipW, hipY - 5, midX + hipW, hipY);
-    }
-    bctx.closePath();
-    // extend down legs
-    bctx.moveTo(midX - legGap - legW, hipY);
-    bctx.lineTo(midX - legGap - ankleW, kneeY + (ankleY - kneeY) * 0.6);
-    bctx.lineTo(midX - legGap + ankleW * 0.5, kneeY + (ankleY - kneeY) * 0.6);
-    bctx.lineTo(midX - legGap + legW * 0.5, hipY);
-    bctx.closePath();
-    bctx.moveTo(midX + legGap + legW, hipY);
-    bctx.lineTo(midX + legGap + ankleW, kneeY + (ankleY - kneeY) * 0.6);
-    bctx.lineTo(midX + legGap - ankleW * 0.5, kneeY + (ankleY - kneeY) * 0.6);
-    bctx.lineTo(midX + legGap - legW * 0.5, hipY);
-    bctx.closePath();
-    bctx.fillStyle = state.bottomColor;
-    bctx.globalAlpha = 0.85;
-    bctx.fill();
+    // ─── Black silhouette overlay (covers everything in solid black) ───
+    bctx.fillStyle = '#2C2C2C';
     bctx.globalAlpha = 1;
 
     bctx.restore();
