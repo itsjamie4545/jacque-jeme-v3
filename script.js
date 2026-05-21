@@ -15,7 +15,7 @@
     brightness: 1,
     topColor: '#F2F1EF',
     bottomColor: '#FFFEF5',
-    skinColor: '#000000', // Not used for silhouette but kept for compatibility
+    skinColor: '#1A1A1A',
     topTex: 'none',
     bottomTex: 'none',
     skinTex: 'none',
@@ -160,6 +160,71 @@
     }
   }
 
+  // ─── Texture Renderer ───
+  function renderTexture(tex, x, y, w, h) {
+    bctx.save();
+    switch (tex) {
+      case 'stripes':
+        for (let i = x; i < x + w; i += 12) {
+          bctx.fillStyle = 'rgba(0,0,0,0.18)';
+          bctx.fillRect(i, y, 6, h);
+        }
+        break;
+      case 'denim':
+        bctx.lineWidth = 2;
+        for (let i = -h; i < w + h; i += 8) {
+          bctx.beginPath();
+          bctx.moveTo(x + i, y);
+          bctx.lineTo(x + i + h, y + h);
+          bctx.strokeStyle = 'rgba(0,0,0,0.14)';
+          bctx.stroke();
+        }
+        break;
+      case 'linen':
+        bctx.lineWidth = 1;
+        for (let j = y; j < y + h; j += 4) {
+          bctx.beginPath(); bctx.moveTo(x, j); bctx.lineTo(x + w, j);
+          bctx.strokeStyle = 'rgba(0,0,0,0.09)'; bctx.stroke();
+        }
+        for (let i = x; i < x + w; i += 8) {
+          bctx.beginPath(); bctx.moveTo(i, y); bctx.lineTo(i, y + h);
+          bctx.strokeStyle = 'rgba(0,0,0,0.06)'; bctx.stroke();
+        }
+        break;
+      case 'silk':
+        bctx.lineWidth = 5;
+        for (let i = -h; i < w + h; i += 22) {
+          bctx.beginPath();
+          bctx.moveTo(x + i, y);
+          bctx.lineTo(x + i + h, y + h);
+          bctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          bctx.stroke();
+        }
+        break;
+      case 'plaid':
+        for (let j = y; j < y + h; j += 16) {
+          bctx.fillStyle = 'rgba(0,0,0,0.12)';
+          bctx.fillRect(x, j, w, 4);
+        }
+        for (let i = x; i < x + w; i += 16) {
+          bctx.fillStyle = 'rgba(0,0,0,0.12)';
+          bctx.fillRect(i, y, 4, h);
+        }
+        break;
+      case 'dots':
+        for (let j = y + 7; j < y + h; j += 14) {
+          for (let i = x + 7; i < x + w; i += 14) {
+            bctx.beginPath();
+            bctx.arc(i, j, 3, 0, Math.PI * 2);
+            bctx.fillStyle = 'rgba(0,0,0,0.2)';
+            bctx.fill();
+          }
+        }
+        break;
+    }
+    bctx.restore();
+  }
+
   // ─── Draw Body ───
   function drawBody() {
     const W = 500, H = 700;
@@ -199,105 +264,121 @@
     const ankleY = hipY + inseamH * 0.88;
     const footY = hipY + inseamH;
 
-    // ─── Draw Black Silhouette ───
-    bctx.fillStyle = '#000000';
-    
-    // Create the complete body silhouette as one unified path
-    bctx.beginPath();
-    
     const headW = headH * (g === 'female' ? 0.38 : 0.4);
     const armW = legW * 0.55;
     const elbowY = shoulderY + armLen * 0.48;
     const handY = shoulderY + armLen;
     const legGap = hipW * 0.15;
-    
-    // Start from top of head and work clockwise
-    
-    // HEAD & HAIR (top)
-    if (g === 'female') {
-      bctx.moveTo(midX - headW * 1.2, headTop + headH * 0.2);
-      bctx.quadraticCurveTo(midX, headTop - headH * 0.1, midX + headW * 1.2, headTop + headH * 0.2);
-      // Hair flows down right side
-      bctx.quadraticCurveTo(midX + headW * 1.4, shoulderY + torsoH * 0.15, midX + headW * 0.8, shoulderY + torsoH * 0.3);
-    } else {
-      bctx.moveTo(midX - headW, headTop + headH * 0.1);
-      bctx.quadraticCurveTo(midX, headTop - headH * 0.05, midX + headW, headTop + headH * 0.1);
+
+    // Reusable path builder so it can be traced multiple times (fill + clip passes)
+    function tracePath() {
+      bctx.beginPath();
+
+      // HEAD & HAIR (top)
+      if (g === 'female') {
+        bctx.moveTo(midX - headW * 1.2, headTop + headH * 0.2);
+        bctx.quadraticCurveTo(midX, headTop - headH * 0.1, midX + headW * 1.2, headTop + headH * 0.2);
+        bctx.quadraticCurveTo(midX + headW * 1.4, shoulderY + torsoH * 0.15, midX + headW * 0.8, shoulderY + torsoH * 0.3);
+      } else {
+        bctx.moveTo(midX - headW, headTop + headH * 0.1);
+        bctx.quadraticCurveTo(midX, headTop - headH * 0.05, midX + headW, headTop + headH * 0.1);
+      }
+
+      // RIGHT SHOULDER
+      bctx.lineTo(midX + shoulderW, shoulderY);
+
+      // RIGHT ARM
+      bctx.lineTo(midX + shoulderW + armW * 0.2, shoulderY + 5);
+      bctx.quadraticCurveTo(midX + shoulderW + armW * 0.7, elbowY, midX + shoulderW + armW * 0.4, elbowY);
+      bctx.lineTo(midX + shoulderW + armW * 0.4, handY);
+      bctx.quadraticCurveTo(midX + shoulderW + armW * 0.6, handY + armW * 0.3, midX + shoulderW + armW * 0.4, handY + armW * 0.6);
+      bctx.quadraticCurveTo(midX + shoulderW - armW * 0.2, handY + armW * 0.6, midX + shoulderW - armW * 0.1, handY + armW * 0.3);
+      bctx.lineTo(midX + shoulderW - armW * 0.1, handY);
+      bctx.lineTo(midX + shoulderW - armW * 0.1, elbowY);
+      bctx.quadraticCurveTo(midX + shoulderW - armW * 0.2, shoulderY + 5, midX + shoulderW, shoulderY);
+
+      // RIGHT TORSO
+      if (g === 'female') {
+        bctx.bezierCurveTo(midX + shoulderW, chestY - 5, midX + bustW, chestY, midX + bustW, chestY);
+        bctx.bezierCurveTo(midX + bustW, chestY + 10, midX + waistW, waistY - 10, midX + waistW, waistY);
+        bctx.bezierCurveTo(midX + waistW, waistY + 10, midX + hipW, hipY - 10, midX + hipW, hipY);
+      } else {
+        bctx.bezierCurveTo(midX + shoulderW, chestY, midX + chestW, chestY, midX + chestW, chestY);
+        bctx.bezierCurveTo(midX + chestW, waistY - 5, midX + waistW, waistY, midX + waistW, waistY);
+        bctx.bezierCurveTo(midX + waistW, hipY - 5, midX + hipW, hipY, midX + hipW, hipY);
+      }
+
+      // RIGHT LEG
+      bctx.lineTo(midX + legGap + legW * 0.5, hipY);
+      bctx.bezierCurveTo(midX + legGap + legW * 0.55, kneeY, midX + legGap + ankleW * 0.6, ankleY, midX + legGap + ankleW * 0.5, footY);
+
+      // RIGHT FOOT
+      bctx.quadraticCurveTo(midX + legGap - footW * 0.3, footY, midX + legGap - footW * 0.7, footY + 6);
+      bctx.quadraticCurveTo(midX + legGap - footW * 0.5, footY + 14, midX + legGap + ankleW * 0.3, footY + 10);
+
+      // LEFT FOOT
+      bctx.lineTo(midX - legGap - ankleW * 0.3, footY + 10);
+      bctx.quadraticCurveTo(midX - legGap + footW * 0.5, footY + 14, midX - legGap + footW * 0.7, footY + 6);
+      bctx.quadraticCurveTo(midX - legGap + footW * 0.3, footY, midX - legGap - ankleW * 0.5, footY);
+
+      // LEFT LEG
+      bctx.bezierCurveTo(midX - legGap - ankleW * 0.6, ankleY, midX - legGap - legW * 0.55, kneeY, midX - legGap - legW * 0.5, hipY);
+      bctx.lineTo(midX - hipW, hipY);
+
+      // LEFT TORSO
+      if (g === 'female') {
+        bctx.bezierCurveTo(midX - hipW, hipY - 10, midX - waistW, waistY + 10, midX - waistW, waistY);
+        bctx.bezierCurveTo(midX - waistW, waistY - 10, midX - bustW, chestY + 10, midX - bustW, chestY);
+        bctx.bezierCurveTo(midX - bustW, chestY, midX - shoulderW, chestY - 5, midX - shoulderW, shoulderY);
+      } else {
+        bctx.bezierCurveTo(midX - hipW, hipY - 5, midX - waistW, waistY, midX - waistW, waistY);
+        bctx.bezierCurveTo(midX - chestW, waistY - 5, midX - chestW, chestY, midX - chestW, chestY);
+        bctx.bezierCurveTo(midX - chestW, chestY, midX - shoulderW, chestY, midX - shoulderW, shoulderY);
+      }
+
+      // LEFT ARM
+      bctx.lineTo(midX - shoulderW + armW * 0.1, shoulderY + 5);
+      bctx.quadraticCurveTo(midX - shoulderW + armW * 0.2, elbowY, midX - shoulderW - armW * 0.1, elbowY);
+      bctx.lineTo(midX - shoulderW - armW * 0.1, handY);
+      bctx.quadraticCurveTo(midX - shoulderW + armW * 0.2, handY + armW * 0.3, midX - shoulderW - armW * 0.4, handY + armW * 0.6);
+      bctx.quadraticCurveTo(midX - shoulderW - armW * 0.6, handY + armW * 0.3, midX - shoulderW - armW * 0.4, handY);
+      bctx.lineTo(midX - shoulderW - armW * 0.4, elbowY);
+      bctx.quadraticCurveTo(midX - shoulderW - armW * 0.7, elbowY, midX - shoulderW - armW * 0.2, shoulderY + 5);
+      bctx.lineTo(midX - shoulderW, shoulderY);
+
+      // LEFT SIDE HEAD & HAIR
+      if (g === 'female') {
+        bctx.lineTo(midX - headW * 0.8, shoulderY + torsoH * 0.3);
+        bctx.quadraticCurveTo(midX - headW * 1.4, shoulderY + torsoH * 0.15, midX - headW * 1.2, headTop + headH * 0.2);
+      } else {
+        bctx.lineTo(midX - headW, headTop + headH * 0.1);
+      }
+
+      bctx.closePath();
     }
-    
-    // RIGHT SHOULDER
-    bctx.lineTo(midX + shoulderW, shoulderY);
-    
-    // RIGHT ARM
-    bctx.lineTo(midX + shoulderW + armW * 0.2, shoulderY + 5);
-    bctx.quadraticCurveTo(midX + shoulderW + armW * 0.7, elbowY, midX + shoulderW + armW * 0.4, elbowY);
-    bctx.lineTo(midX + shoulderW + armW * 0.4, handY);
-    // RIGHT HAND
-    bctx.quadraticCurveTo(midX + shoulderW + armW * 0.6, handY + armW * 0.3, midX + shoulderW + armW * 0.4, handY + armW * 0.6);
-    bctx.quadraticCurveTo(midX + shoulderW - armW * 0.2, handY + armW * 0.6, midX + shoulderW - armW * 0.1, handY + armW * 0.3);
-    bctx.lineTo(midX + shoulderW - armW * 0.1, handY);
-    bctx.lineTo(midX + shoulderW - armW * 0.1, elbowY);
-    bctx.quadraticCurveTo(midX + shoulderW - armW * 0.2, shoulderY + 5, midX + shoulderW, shoulderY);
-    
-    // RIGHT TORSO
-    if (g === 'female') {
-      bctx.bezierCurveTo(midX + shoulderW, chestY - 5, midX + bustW, chestY, midX + bustW, chestY);
-      bctx.bezierCurveTo(midX + bustW, chestY + 10, midX + waistW, waistY - 10, midX + waistW, waistY);
-      bctx.bezierCurveTo(midX + waistW, waistY + 10, midX + hipW, hipY - 10, midX + hipW, hipY);
-    } else {
-      bctx.bezierCurveTo(midX + shoulderW, chestY, midX + chestW, chestY, midX + chestW, chestY);
-      bctx.bezierCurveTo(midX + chestW, waistY - 5, midX + waistW, waistY, midX + waistW, waistY);
-      bctx.bezierCurveTo(midX + waistW, hipY - 5, midX + hipW, hipY, midX + hipW, hipY);
-    }
-    
-    // RIGHT LEG
-    bctx.lineTo(midX + legGap + legW * 0.5, hipY);
-    bctx.bezierCurveTo(midX + legGap + legW * 0.55, kneeY, midX + legGap + ankleW * 0.6, ankleY, midX + legGap + ankleW * 0.5, footY);
-    
-    // RIGHT FOOT
-    bctx.quadraticCurveTo(midX + legGap - footW * 0.3, footY, midX + legGap - footW * 0.7, footY + 6);
-    bctx.quadraticCurveTo(midX + legGap - footW * 0.5, footY + 14, midX + legGap + ankleW * 0.3, footY + 10);
-    
-    // LEFT FOOT
-    bctx.lineTo(midX - legGap - ankleW * 0.3, footY + 10);
-    bctx.quadraticCurveTo(midX - legGap + footW * 0.5, footY + 14, midX - legGap + footW * 0.7, footY + 6);
-    bctx.quadraticCurveTo(midX - legGap + footW * 0.3, footY, midX - legGap - ankleW * 0.5, footY);
-    
-    // LEFT LEG
-    bctx.bezierCurveTo(midX - legGap - ankleW * 0.6, ankleY, midX - legGap - legW * 0.55, kneeY, midX - legGap - legW * 0.5, hipY);
-    bctx.lineTo(midX - hipW, hipY);
-    
-    // LEFT TORSO
-    if (g === 'female') {
-      bctx.bezierCurveTo(midX - hipW, hipY - 10, midX - waistW, waistY + 10, midX - waistW, waistY);
-      bctx.bezierCurveTo(midX - waistW, waistY - 10, midX - bustW, chestY + 10, midX - bustW, chestY);
-      bctx.bezierCurveTo(midX - bustW, chestY, midX - shoulderW, chestY - 5, midX - shoulderW, shoulderY);
-    } else {
-      bctx.bezierCurveTo(midX - hipW, hipY - 5, midX - waistW, waistY, midX - waistW, waistY);
-      bctx.bezierCurveTo(midX - chestW, waistY - 5, midX - chestW, chestY, midX - chestW, chestY);
-      bctx.bezierCurveTo(midX - chestW, chestY, midX - shoulderW, chestY, midX - shoulderW, shoulderY);
-    }
-    
-    // LEFT ARM
-    bctx.lineTo(midX - shoulderW + armW * 0.1, shoulderY + 5);
-    bctx.quadraticCurveTo(midX - shoulderW + armW * 0.2, elbowY, midX - shoulderW - armW * 0.1, elbowY);
-    bctx.lineTo(midX - shoulderW - armW * 0.1, handY);
-    // LEFT HAND
-    bctx.quadraticCurveTo(midX - shoulderW + armW * 0.2, handY + armW * 0.3, midX - shoulderW - armW * 0.4, handY + armW * 0.6);
-    bctx.quadraticCurveTo(midX - shoulderW - armW * 0.6, handY + armW * 0.3, midX - shoulderW - armW * 0.4, handY);
-    bctx.lineTo(midX - shoulderW - armW * 0.4, elbowY);
-    bctx.quadraticCurveTo(midX - shoulderW - armW * 0.7, elbowY, midX - shoulderW - armW * 0.2, shoulderY + 5);
-    bctx.lineTo(midX - shoulderW, shoulderY);
-    
-    // LEFT SIDE HEAD & HAIR
-    if (g === 'female') {
-      bctx.lineTo(midX - headW * 0.8, shoulderY + torsoH * 0.3);
-      bctx.quadraticCurveTo(midX - headW * 1.4, shoulderY + torsoH * 0.15, midX - headW * 1.2, headTop + headH * 0.2);
-    } else {
-      bctx.lineTo(midX - headW, headTop + headH * 0.1);
-    }
-    
-    bctx.closePath();
+
+    // Pass 1 — skin base (fills the whole silhouette)
+    tracePath();
+    bctx.fillStyle = state.skinColor;
     bctx.fill();
+
+    // Pass 2 — top garment zone (shoulders → waist, clipped to body)
+    bctx.save();
+    tracePath();
+    bctx.clip();
+    bctx.fillStyle = state.topColor;
+    bctx.fillRect(0, shoulderY, W, waistY - shoulderY + 5);
+    if (state.topTex !== 'none') renderTexture(state.topTex, 0, shoulderY, W, waistY - shoulderY + 5);
+    bctx.restore();
+
+    // Pass 3 — bottom garment zone (waist → feet, clipped to body)
+    bctx.save();
+    tracePath();
+    bctx.clip();
+    bctx.fillStyle = state.bottomColor;
+    bctx.fillRect(0, waistY - 5, W, footY + 20 - waistY + 5);
+    if (state.bottomTex !== 'none') renderTexture(state.bottomTex, 0, waistY - 5, W, footY + 20 - waistY + 5);
+    bctx.restore();
   }
 
   // ─── Gradient Picker ───
@@ -402,16 +483,6 @@
     state.zone = val;
   });
 
-  // Zone selector is nested, handle its btn-group
-  const zoneBtns = document.querySelectorAll('#zone-selector .toggle-btn');
-  zoneBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      zoneBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.zone = btn.dataset.value;
-    });
-  });
-
   // Measurement inputs
   Object.values(inputs).forEach(inp => {
     inp.addEventListener('input', () => {
@@ -502,11 +573,6 @@
       previews.appendChild(div);
     }
   }
-
-  // ─── CTA Button ───
-  $('cta-btn').addEventListener('click', () => {
-    document.getElementById('visualizer').scrollIntoView({ behavior: 'smooth' });
-  });
 
   // ─── Init ───
   window.addEventListener('resize', () => {
